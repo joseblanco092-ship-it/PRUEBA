@@ -1,0 +1,21 @@
+CONFIGURACIÓN DEL SERVICIO DE IA (NECESARIA PARA ACTIVAR EL ANÁLISIS)
+
+La aplicación original es una PWA estática. Por seguridad, no se incluye una clave de OpenAI en el navegador. El módulo de interfaz ya está integrado, pero el análisis real requiere publicar backend/worker.js como Cloudflare Worker (o adaptar el mismo endpoint a otro servidor).
+
+PASOS CON CLOUDFLARE WORKERS
+1. Crea un Worker nuevo en Cloudflare y pega el contenido de worker.js.
+2. En Settings > Variables and Secrets, crea el secreto OPENAI_API_KEY con tu clave de API.
+3. Crea la variable ALLOWED_ORIGIN con el origen exacto donde está publicada la app, por ejemplo https://TU-USUARIO.github.io (sin ruta /Reportes/).
+4. Opcional: crea OPENAI_MODEL con gpt-4o-mini.
+5. Publica el Worker y copia su URL HTTPS.
+6. Abre asistente-ia-config.js y asigna esa URL a window.CHET_AI_API_URL, por ejemplo:
+   window.CHET_AI_API_URL = 'https://tu-worker.tu-subdominio.workers.dev';
+7. Vuelve a publicar la carpeta Reportes-main en el mismo alojamiento de la app.
+
+IMPORTANTE
+- Nunca pongas OPENAI_API_KEY en archivos JS, HTML, repositorios públicos ni en el teléfono.
+- El análisis necesita internet y genera consumo/costo de API según el uso.
+- El dictado integrado depende de que el navegador Android admita Web Speech API. Si no está disponible, se puede dictar con el micrófono del teclado del teléfono.
+- Las imágenes que el usuario seleccione en el módulo IA se procesan separadamente y no se agregan a las fotografías del reporte ni al collage/WhatsApp.
+- El módulo devuelve sugerencias y exige que el usuario seleccione los campos que quiere aplicar.
+- La IA deja vacíos los datos que no puede leer; siempre revisa serial, bien nacional y los detalles técnicos antes de compartir.

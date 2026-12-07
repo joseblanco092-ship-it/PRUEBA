@@ -1,0 +1,9 @@
+ESTRUCTURA SIN CARPETA BACKEND
+
+Este paquete deja los archivos del proyecto directamente en la raíz para facilitar su carga desde un teléfono.
+
+- worker-backend.js: código que debes publicar como Cloudflare Worker. No se ejecuta en GitHub Pages.
+- INSTRUCCIONES_BACKEND.txt: pasos para configurar el Worker.
+- asistente-ia-config.js: aquí se configura la URL pública del Worker cuando esté publicado.
+
+No subas ninguna clave de OpenAI a GitHub ni a archivos del navegador.
