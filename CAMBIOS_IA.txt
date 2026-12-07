@@ -1,0 +1,23 @@
+ELECTROMEDICINA CHET - Integración aislada de IA
+
+Se conservó la estructura y los recursos originales. No se modificaron las funciones originales de cámara, galería del reporte, collage, compresión de fotografías ni compartición por WhatsApp.
+
+Archivos originales modificados únicamente:
+- index.html: botón/modal independiente del asistente, inclusión de los nuevos archivos y título "Equipo médico" en el texto del reporte. Se amplió la expresión que marca títulos en negrita para WhatsApp y la vista previa.
+- sw.js: actualización de versión de caché y precarga de los nuevos recursos del módulo.
+
+Archivos nuevos:
+- asistente-ia.css: estilos del módulo aislados.
+- asistente-ia.js: carga de imágenes separadas, dictado de voz, solicitud de análisis, revisión y aplicación selectiva de campos.
+- asistente-ia-config.js: configuración de URL del backend (vacía hasta desplegarlo).
+- backend/worker.js: backend de ejemplo para Cloudflare Worker; la clave de OpenAI se mantiene como secreto del servidor.
+- backend/INSTRUCCIONES.txt: pasos para publicar y configurar el backend.
+
+Estado de activación:
+La interfaz queda integrada, pero el análisis IA no puede funcionar hasta publicar el backend y configurar CHET_AI_API_URL. Esto evita exponer una clave privada en el código público.
+
+Comprobaciones realizadas:
+- Sintaxis JavaScript validada para scripts de la aplicación, asistente, configuración, service worker y backend.
+- IDs HTML duplicados: ninguno.
+- Confirmada la presencia de los manejadores originales de cámara, collage y WhatsApp.
+- No se ha podido realizar una prueba real en un teléfono ni probar el backend desplegado desde este entorno.

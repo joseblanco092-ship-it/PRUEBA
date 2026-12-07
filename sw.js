@@ -1,11 +1,14 @@
 // Cambiar este número en cada publicación para que los dispositivos descarguen los archivos nuevos.
-const VERSION = 'v11';
+const VERSION = 'v10';
 const CACHE = 'reportes-pwa-' + VERSION;
 const BASE = '/Reportes/';
 const ICON_V = '?v=8';
 const FILES = [
   BASE,
   BASE + 'index.html',
+  BASE + 'asistente-ia.css',
+  BASE + 'asistente-ia.js',
+  BASE + 'asistente-ia-config.js',
   BASE + 'manifest.json',
   BASE + 'icono_192.png' + ICON_V,
   BASE + 'icono_512.png' + ICON_V,
